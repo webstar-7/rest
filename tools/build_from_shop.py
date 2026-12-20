@@ -61,8 +61,8 @@ sub_any('<h2>Current Inventory</h2>', '<h2>Current menu</h2>')
 sub('<p class="tag">Point of sale, inventory and ledger management built for Ghanaian shops.</p>',
     '<p class="tag">Orders, kitchen, menu and sales for restaurants and eateries in Ghana.</p>')
 sub('<li><i></i>Works from a phone, tablet, or the shop computer</li>', '<li><i></i>Works from a phone, tablet, or the counter computer</li>')
-sub_any("'assets/pos-reel'", "'assets/rest-reel'")
-sub_any('assets/pos-reel', 'assets/rest-reel')
+sub_any("'assets/pos-reel'", "'assets/rest-reel'", 0)
+sub_any('assets/pos-reel', 'assets/rest-reel', 0)
 sub("const OFFLINE_SESSION_KEY='nyansatek_pos_cached_session';", "const OFFLINE_SESSION_KEY='nyansatek_rest_cached_session';")
 
 # ------------------------------------------------------------------ this app is for restaurants only
@@ -278,11 +278,15 @@ def guide(t):
 
     r("      `Open <b>Cashier</b>. ${btn(\"swV('cv')\")}`,\n      'Find the product: type in <b>Search products</b> or scan its barcode into <b>Scan barcode</b>. Tap a product to add it to the cart.',\n      'Change quantities with <b>+</b> and <b>−</b> in the cart; tap the red <b>×</b> to remove an item, or <b>Clear</b> to start over.',",
       "      `Open <b>Till</b>. ${btn(\"swV('cv')\")}`,\n      'Tap each dish to add it to the order. The menu is shown by section; type in <b>Search the menu</b> to find a dish quickly, or scan the barcode of a bottled item.',\n      'Change quantities with <b>+</b> and <b>−</b> in the order; tap the red <b>×</b> to remove an item, or <b>Clear</b> to start over.',\n      'Choose <b>Eat in</b>, <b>Takeaway</b> or <b>Delivery</b>. For eat in, type the <b>Table</b>. Use <b>Note for the kitchen</b> for anything special, such as “no pepper”.',")
+    # Restaurant has its own narrated videos (assets/guides/rest-*), including one for the kitchen login.
+    r("const who=role==='admin'?'admin':'cashier';", "const who=role==='admin'?'admin':role==='kitchen'?'kitchen':'cashier';")
+    r("const vLen={admin:'about 5 minutes',cashier:'about 2 minutes'}[who];", "const vLen={admin:'about 6 minutes',cashier:'about 3 minutes',kitchen:'about a minute'}[who];")
+    r('assets/guides/shop-${who}', 'assets/guides/rest-${who}', 2)
     r("'Finish with one of the buttons: <b>Complete</b>,", "'Finish with one of the buttons; the order then appears on the <b>Kitchen</b> screen: <b>Complete</b>,")
     r("<p class=\"hint\">Sign in once while online on each device first, so the product list is saved for offline use.</p>",
       "<p class=\"hint\">Sign in once while online on each device first, so the menu is saved for offline use. Orders taken offline reach the Kitchen screen once they upload.</p>")
     r("Selling with cash or MoMo, low-stock alerts, daily sales and profit, and a login for every cashier.",
-      "Taking an order for a table, the kitchen screen, switching a dish to sold out, and orders from nyansatek.food.", 2)
+      "Taking an order for a table, the kitchen screen, switching a dish to sold out, and orders from nyansatek.food.", 0)
     r("Everything you need to sell at the till. Tap a heading to open it.", "Everything you need to take orders at the till and work the kitchen screen. Tap a heading to open it.")
     kitchen = """sec('kitchen','The kitchen screen',`${ol([
         `Open <b>Kitchen</b> on the screen the kitchen can see. ${btn("swV('kv')")}`,
