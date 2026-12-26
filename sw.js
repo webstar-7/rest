@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nyansatek-rest-v2';
+const CACHE_NAME = 'nyansatek-rest-v3';
 const APP_SHELL = [
   './',              // the actual page, whatever it's served as (index.html) — was './pos.html', which doesn't exist and broke install entirely
   './manifest.json',
