@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nyansatek-rest-v10'; // bumped: branches A4 (add, renew, rename branches)
+const CACHE_NAME = 'nyansatek-rest-v11'; // bumped: branches A5 (closing count, stock moves, text alerts)
 const APP_SHELL = [
   './',              // the actual page, whatever it's served as (index.html) — was './pos.html', which doesn't exist and broke install entirely
   './fr.js',
