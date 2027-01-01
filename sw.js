@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nyansatek-rest-v6'; // bumped: French (fr.js, i18n.js)
+const CACHE_NAME = 'nyansatek-rest-v7'; // bumped: stock changes in one server step (adjust_stock)
 const APP_SHELL = [
   './',              // the actual page, whatever it's served as (index.html) — was './pos.html', which doesn't exist and broke install entirely
   './fr.js',
